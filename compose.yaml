@@ -1,0 +1,8 @@
+services:
+  eth-node:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: eth-node:latest
+    container_name: eth-node
+    tty: true
