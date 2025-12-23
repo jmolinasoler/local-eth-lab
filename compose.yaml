@@ -1,8 +1,19 @@
 services:
   eth-node:
-    build:
-      context: .
-      dockerfile: Containerfile
-    image: eth-node:latest
+    image: ghcr.io/paradigmxyz/reth:latest
     container_name: eth-node
-    tty: true
+    restart: unless-stopped
+    ports:
+      - "30303:30303"
+      - "30303:30303/udp"
+      - "9001:9001"
+      - "8545:8545"
+    volumes:
+      - ./data:/root/.local/share/reth:Z
+    command: node --dev --dev.block-time 12s --http --http.addr 0.0.0.0 --http.corsdomain "*" --http.api "eth,net,web3,debug,trace,ots" --metrics 0.0.0.0:9001
+
+  explorer:
+    image: otterscan/otterscan:latest
+    container_name: explorer
+    ports:
+      - "5100:80"
